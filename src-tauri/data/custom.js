@@ -25,3 +25,10 @@ window.open = function (url, target, features) {
 
 document.addEventListener('click', hookClick, { capture: true })
 document.addEventListener('contextmenu', event => event.preventDefault());
+// 每 1 分钟发送一次心跳
+setInterval(() => {
+  fetch(window.location.origin + '/ping', {
+    method: 'HEAD',
+    mode: 'no-cors' // 避免跨域问题
+  }).catch(() => {});
+}, 60000); 
