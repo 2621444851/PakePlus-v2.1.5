@@ -26,8 +26,12 @@ window.open = function (url, target, features) {
 document.addEventListener('click', hookClick, { capture: true })
 document.addEventListener('contextmenu', event => event.preventDefault());
 
-
-// 每 1 分钟发送一次心跳
-window.addEventListener('load',()=>{setInterval(() => {
-  fetch(window.location.herf,{ method:'HEAD',mode:'no-cors' }).catch(() =>{});}, 60000); 
-});
+// 每隔 10 分钟（600000 毫秒）向当前域名发送一个 HEAD 请求，保持会话活跃
+setInterval(function() {
+    fetch(window.location.origin, {
+        method: 'HEAD',
+        cache: 'no-store'
+    }).catch(function(err) {
+        console.debug('Keep-alive ping failed:', err);
+    });
+}, 600000); // 可根据服务器超时时间调整，例如设为超时时间的 1/2 或 1/3
